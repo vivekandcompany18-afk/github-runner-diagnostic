@@ -1,0 +1,16 @@
+name: Runner diagnostic
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  runner-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm hosted runner started
+        run: |
+          echo "GitHub hosted runner started"
+          python --version
+      - name: Run tiny Python test
+        run: python -c "assert 2 + 2 == 4; print('Python test passed')"
